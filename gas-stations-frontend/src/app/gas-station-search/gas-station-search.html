@@ -1,0 +1,70 @@
+<div class="layout">
+  <header class="toolbar">
+    <div class="logo">Gas Finder</div>
+    <form [formGroup]="form" (ngSubmit)="submit()" class="filters">
+      <input formControlName="address" placeholder="Filtrar por dirección / comuna / región">
+      <select formControlName="brand">
+        <option value="">Cualquier marca</option>
+        <option *ngFor="let b of brands" [value]="b">{{ b }}</option>
+      </select>
+      <select formControlName="product">
+        <option value="">(Producto opcional)</option>
+        <option *ngFor="let p of products" [value]="p">{{ p }}</option>
+      </select>
+      <label style="display:flex;align-items:center;gap:.25rem;">
+        <input type="checkbox" formControlName="store"> Tienda
+      </label>
+      <button type="submit" [disabled]="loading()">Buscar</button>
+    </form>
+    <div class="meta">
+      <span *ngIf="loading()">Cargando...</span>
+      <span *ngIf="!loading()">{{ stations().length }} resultados</span>
+    </div>
+  </header>
+
+  <div class="content">
+    <div class="map">
+      <div id="map" aria-label="Mapa de estaciones"></div>
+      <div class="locate-btn">
+        <button type="button" (click)="locateUser()" [disabled]="locating" title="Ir a mi ubicación">
+          📍
+        </button>
+      </div>
+    </div>
+    <aside class="results" aria-label="Listado de estaciones">
+      <div class="range" *ngIf="stations().length">
+        <div>93 Min: {{ minPrice('93') }} / Max: {{ maxPrice('93') }}</div>
+        <div>95 Min: {{ minPrice('95') }} / Max: {{ maxPrice('95') }}</div>
+      </div>
+      <div class="empty" *ngIf="errorMsg && !loading()">
+        {{ errorMsg }}
+      </div>
+      <ul>
+        <li *ngFor="let s of stations()"
+            (click)="select(s)"
+            [class.active]="selected()?.id===s.id"
+            [class.recommended]="recommendedId===s.id"
+            tabindex="0">
+          <div class="row1">
+            <strong>{{ s.direccion }}</strong>
+            <span class="brand">{{ s.compania }}</span>
+            <span class="updated">{{ s.updatedAt | date:'short' }}</span>
+          </div>
+          <div class="prices">
+            <span *ngFor="let entry of (s.productos | keyvalue)">
+              <label>{{ entry.key }}</label> {{ entry.value | number:'1.0-0' }}
+            </span>
+          </div>
+          <div class="addr">{{ s.comuna }}, {{ s.region }}</div>
+          <div class="services">
+            <span *ngIf="s.tiene_tienda">Tienda</span>
+          </div>
+          <div class="rec-badge" *ngIf="recommendedId===s.id">Recomendada ⭐</div>
+        </li>
+      </ul>
+      <div class="empty" *ngIf="!loading() && !stations().length && !errorMsg">
+        Sin resultados
+      </div>
+    </aside>
+  </div>
+</div>

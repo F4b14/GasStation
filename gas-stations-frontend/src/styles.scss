@@ -1,0 +1,248 @@
+@import "leaflet/dist/leaflet.css";
+
+/* Tus estilos globales opcionales */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+}
+
+/* You can add global styles to this file, and also import other style files */
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  font-family: system-ui, Arial, sans-serif;
+}
+.toolbar {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: .5rem 1rem;
+  background: #0d5c89;
+  color: #fff;
+  .logo { font-weight: 600; }
+  form.filters {
+    display: flex;
+    gap: .5rem;
+    flex: 1;
+    input, select {
+      padding: .4rem .6rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      min-width: 150px;
+      font: inherit;
+    }
+    button {
+      background: #0b7fb3;
+      border: none;
+      color: #fff;
+      padding: .45rem .9rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font: inherit;
+      &:disabled {
+        opacity: .5;
+        cursor: default;
+      }
+    }
+  }
+  .meta { font-size: .85rem; }
+}
+.content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+}
+.map {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: flex;
+}
+#map {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.leaflet-container {
+  background:#f0f0f0;
+}
+
+.results {
+  width: 380px;
+  border-left: 1px solid #ddd;
+  overflow-y: auto;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    padding: .7rem .9rem;
+    border-bottom: 1px solid #e3e3e3;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    outline: none;
+    &:hover { background: #eef7ff; }
+    &:focus-visible { box-shadow: 0 0 0 2px #0d5c89 inset; }
+    &.active { background: #d6ecff; }
+  }
+  .row1 {
+    display: flex;
+    gap: .5rem;
+    align-items: baseline;
+    strong { font-size: .95rem; font-weight: 600; }
+    .brand { font-size: .7rem; background:#eee; padding:2px 6px; border-radius:12px; }
+    .updated { margin-left:auto; font-size:.65rem; color:#555; }
+  }
+  .prices span {
+    font-size: .7rem;
+    margin-right: .5rem;
+    label { font-weight:600; margin-right:2px; }
+  }
+  .addr { font-size: .7rem; color:#444; }
+  .services span {
+    font-size: .6rem;
+    background:#0d5c89;
+    color:#fff;
+    padding:2px 6px;
+    border-radius:10px;
+    margin-right:4px;
+    white-space: nowrap;
+  }
+  .range {
+    position: sticky;
+    top:0;
+    background:#fff;
+    padding:.4rem .7rem;
+    font-size:.65rem;
+    border-bottom:1px solid #ddd;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    z-index: 1;
+  }
+  .empty {
+    padding: 1rem;
+    font-size: .8rem;
+    color: #555;
+  }
+}
+html, body { height:100%; margin:0; }
+.locate-btn {
+  position: absolute;
+  top: .6rem;
+  right: .6rem;
+  z-index: 500;
+  button {
+    cursor: pointer;
+    background:#fff;
+    border:1px solid #999;
+    border-radius:4px;
+    width:34px;
+    height:34px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1rem;
+    box-shadow:0 2px 4px rgba(0,0,0,.25);
+    &:disabled { opacity:.5; cursor: default; }
+  }
+}
+.leaflet-popup-content {
+  margin: 6px 8px;
+  .st-popup {
+    font: 500 11px/1.25 system-ui, Arial, sans-serif;
+    .brand {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color:#0d5c89;
+    }
+    .addr {
+      font-size:10px;
+      color:#444;
+      margin-bottom:4px;
+    }
+    .prices {
+      .p {
+        display:flex;
+        gap:4px;
+        align-items:baseline;
+        font-size:11px;
+        .icon { opacity:.75; }
+        .k { font-weight:600; }
+        .v { font-variant-numeric: tabular-nums; }
+      }
+      margin-bottom:4px;
+    }
+    .updated {
+      font-size:9px;
+      color:#666;
+    }
+  }
+}
+.results li.recommended {
+  border-left:4px solid #d62828;
+  position: relative;
+}
+.results li .rec-badge {
+  font-size:.55rem;
+  background:#d62828;
+  color:#fff;
+  display:inline-block;
+  padding:2px 6px;
+  border-radius:10px;
+}
+.gs-marker .pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #0d5c89;
+  color: #fff;
+  padding: 2px 8px 3px;
+  border-radius: 6px;
+  font: 600 11px/1 system-ui, Arial, sans-serif;
+  box-shadow: 0 2px 4px rgba(0,0,0,.35);
+  border: 1px solid #fff;
+}
+.gs-marker .fuel {
+  font-size: 14px;
+  line-height: 1;
+  filter: drop-shadow(0 0 1px rgba(0,0,0,.4));
+}
+.gs-marker .brand {
+  letter-spacing: .5px;
+  font-size: 10px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.gs-marker.rec .pin {
+  background: #d62828;
+  animation: recPulse 1.4s ease-in-out infinite;
+}
+@keyframes recPulse {
+  0%,100% { transform: scale(1); box-shadow:0 0 0 0 rgba(214,40,40,.45); }
+  50% { transform: scale(1.07); box-shadow:0 0 8px 4px rgba(214,40,40,.25); }
+}
+.leaflet-popup.gs-popup {
+  pointer-events: none;
+}
+.leaflet-popup-content .badge-rec {
+  background:#d62828;
+  color:#fff;
+  font-size:10px;
+  font-weight:600;
+  padding:2px 6px;
+  border-radius:10px;
+  display:inline-block;
+  margin:0 0 4px;
+}
